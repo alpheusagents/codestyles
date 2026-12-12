@@ -136,3 +136,4 @@ impl Validate for Report {
 
 - Types: [`types.md`](./types.md)
 - Patterns: [`patterns.md`](./patterns.md)
+- Spacing: [`spacing.md`](./spacing.md)

@@ -41,6 +41,7 @@ Sections within each reference run general → specific, declarative → behavio
 | Types             | [types.md](./references/types.md)                     |
 | Functions         | [functions.md](./references/functions.md)             |
 | Patterns          | [patterns.md](./references/patterns.md)               |
+| Spacing           | [spacing.md](./references/spacing.md)                 |
 | Comments          | [comments.md](./references/comments.md)               |
 | Testing           | [testing.md](./references/testing.md)                 |
 

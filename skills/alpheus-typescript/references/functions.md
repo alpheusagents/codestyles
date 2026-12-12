@@ -162,4 +162,5 @@ function createResponse<B extends BodyInit = BodyInit>(
 - Imports & Exports: [`imports-exports.md`](./imports-exports.md)
 - Types: [`types.md`](./types.md)
 - Patterns: [`patterns.md`](./patterns.md)
+- Spacing: [`spacing.md`](./spacing.md)
 - Comments: [`comments.md`](./comments.md)
