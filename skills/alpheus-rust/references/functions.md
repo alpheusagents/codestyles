@@ -67,7 +67,7 @@ File flow, top to bottom: `use` statements, then items in dependency order, then
 
 Dependency-first: a callee appears before its caller. The functions being used by another have higher priority in the file.
 
-When two items have no dependency between them, break the tie by visibility: private first, then `pub(crate)`, then `pub`.
+When two items have no dependency between them, break the tie by visibility: private first, then `pub(crate)`, then `pub`. Constructors are the exception: they lead an inherent `impl` regardless of visibility.
 
 An item's supporting types appear immediately before the item that uses them. If item `X` depends on item `Y`, `X`'s section comes after `Y`'s section.
 
@@ -85,7 +85,9 @@ pub fn a() -> Report { /* ... */ }
 
 Per type block: `trait` first, then `struct`, then inherent `impl`, then trait `impl`(s).
 
-Within an inherent `impl`: `new` (if present) may lead, then private helper methods, then public methods — each group in dependency order.
+Within an inherent `impl`: constructors first, then private helper methods, then other public methods — each group in dependency order.
+
+A constructor is `new`, or an associated function that returns `Self` without taking `self`, such as `with_*` or `from_*`. Construction is the exception to the visibility tie-break: constructors lead the `impl` regardless of visibility.
 
 ```rust
 struct ResponseConfig {
@@ -99,6 +101,8 @@ pub struct JsonResponse<D> {
 
 impl<D> JsonResponse<D> {
     pub fn new() -> Self { /* ... */ }
+
+    pub fn with_config(config: ResponseConfig) -> Self { /* ... */ }
 
     fn etag(&self) -> String { /* ... */ }
 
